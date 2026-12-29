@@ -53,3 +53,29 @@ export function duracionEstimadaMin(ejerciciosDeRutina: RutinaEjercicio[]): numb
   }
   return Math.max(5, Math.round(segundos / 60 / 5) * 5);
 }
+
+/** Un ejercicio dentro de una sesión armada: rutina base + extras al final. */
+export interface ItemSesion extends RutinaEjercicio {
+  /** Posición en la sesión, desde 1. */
+  posicion: number;
+  es_extra: boolean;
+  /** rutina_id del extra; null si es de la rutina base. */
+  origen_extra: string | null;
+}
+
+/**
+ * Arma la lista de ejercicios de una sesión: primero la rutina, luego cada extra en el
+ * orden elegido (16.3). Es la misma lista que usará el entrenamiento guiado.
+ */
+export function componerSesion(
+  rutinaId: string,
+  extras: string[],
+  rutinaEjercicios: RutinaEjercicio[],
+): ItemSesion[] {
+  const de = (id: string) => rutinaEjercicios.filter((x) => x.rutina_id === id).sort((a, b) => a.orden - b.orden);
+  const items: ItemSesion[] = de(rutinaId).map((x) => ({ ...x, posicion: 0, es_extra: false, origen_extra: null }));
+  for (const extra of extras) {
+    for (const x of de(extra)) items.push({ ...x, posicion: 0, es_extra: true, origen_extra: extra });
+  }
+  return items.map((x, i) => ({ ...x, posicion: i + 1 }));
+}

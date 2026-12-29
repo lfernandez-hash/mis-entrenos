@@ -10,7 +10,9 @@ App PWA de entrenamientos de Luisfe (arquero amateur). Usuario único, iPhone, e
 - Hablar en español y explicar las decisiones de forma simple.
 
 ## Estado
-- Etapa 1 (base): hecha, esperando prueba en el iPhone.
+- Etapa 1 (base): hecha y aprobada.
+- Etapa 2 (semana y hoy): hecha, esperando prueba en el iPhone. "Empezar" muestra una vista previa
+  (`VistaSesion`, usa `componerSesion`); en la Etapa 3 se convierte en el entrenamiento guiado.
 
 ## Estructura
 - `src/dominio/` lógica pura (tipos, cálculos). Sin React ni base de datos. Todo con pruebas.

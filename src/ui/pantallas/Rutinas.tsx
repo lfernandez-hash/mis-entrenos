@@ -1,8 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '../../datos/db';
+import { db, fechaLocal } from '../../datos/db';
+import { guardarDia } from '../../datos/planificador';
 import { duracionEstimadaMin } from '../../dominio/planificacion';
-import { CATEGORIAS, type Bloque, type Categoria, type Ejercicio, type RutinaEjercicio } from '../../dominio/tipos';
+import { agregarExtra, agregarRutina, diaVacio } from '../../dominio/semana';
+import type { Bloque, Categoria, DiaPlanificado, Ejercicio, Rutina, RutinaEjercicio } from '../../dominio/tipos';
+import { useCatalogo } from '../catalogo';
+import { Hoja } from '../componentes/Hoja';
+import { ContenidoFilaRutina, FiltrosCategoria } from '../componentes/SelectorRutina';
 import { Icono } from '../componentes/Icono';
 import { descanso, NOMBRE_BLOQUE, NOMBRE_CATEGORIA, nombreMusculo, objetivo, rir } from '../formato';
 
@@ -24,25 +29,8 @@ export function Rutinas() {
 
 function Biblioteca() {
   const [filtro, setFiltro] = useState<Categoria | 'todas'>('todas');
-  const datos = useLiveQuery(async () => {
-    const [rutinas, items] = await Promise.all([db.rutinas.toArray(), db.rutinaEjercicios.toArray()]);
-    const orden = (c: Categoria) => CATEGORIAS.indexOf(c);
-    return {
-      rutinas: rutinas
-        .filter((r) => !r.archivada)
-        .sort((a, b) => orden(a.categoria) - orden(b.categoria) || a.nombre.localeCompare(b.nombre, 'es')),
-      items,
-    };
-  });
-
-  const minutos = useMemo(() => {
-    const m = new Map<string, number>();
-    if (!datos) return m;
-    for (const r of datos.rutinas) m.set(r.id, duracionEstimadaMin(datos.items.filter((x) => x.rutina_id === r.id)));
-    return m;
-  }, [datos]);
-
-  const visibles = datos?.rutinas.filter((r) => filtro === 'todas' || r.categoria === filtro) ?? [];
+  const catalogo = useCatalogo();
+  const visibles = catalogo?.lista.filter((r) => filtro === 'todas' || r.categoria === filtro) ?? [];
 
   return (
     <section className="pantalla">
@@ -50,43 +38,24 @@ function Biblioteca() {
         <h1>Rutinas</h1>
       </header>
 
-      <div className="filtros" role="tablist" aria-label="Filtrar por categoría">
-        {(['todas', ...CATEGORIAS] as const).map((c) => (
-          <button
-            key={c}
-            role="tab"
-            aria-selected={filtro === c}
-            className="chip"
-            onClick={() => setFiltro(c)}
-          >
-            {c === 'todas' ? 'Todas' : NOMBRE_CATEGORIA[c]}
-          </button>
-        ))}
-      </div>
+      <FiltrosCategoria filtro={filtro} alCambiar={setFiltro} />
 
       <ul className="lista-rutinas">
-        {visibles.map((r) => (
-          <li key={r.id}>
-            <a className="fila-rutina" href={`#/rutinas/${encodeURIComponent(r.id)}`}>
-              <div className="fila-texto">
-                <p className="fila-titulo">{r.nombre}</p>
-                <p className="fila-detalle">{r.descripcion}</p>
-              </div>
-              <div className="fila-meta">
-                <span className="minutos">
-                  <Icono nombre="reloj" tamano={14} /> {minutos.get(r.id)} min
-                </span>
-                {r.sirve_como_extra && r.categoria !== 'extra' && <span className="insignia">También extra</span>}
-              </div>
-            </a>
-          </li>
-        ))}
+        {catalogo &&
+          visibles.map((r) => (
+            <li key={r.id}>
+              <a className="fila-rutina" href={`#/rutinas/${encodeURIComponent(r.id)}`}>
+                <ContenidoFilaRutina r={r} minutos={catalogo.minutos([r.id])} />
+              </a>
+            </li>
+          ))}
       </ul>
     </section>
   );
 }
 
 function DetalleRutina({ id }: { id: string }) {
+  const [haciendoHoy, setHaciendoHoy] = useState(false);
   const datos = useLiveQuery(async () => {
     const rutina = await db.rutinas.get(id);
     const items = (await db.rutinaEjercicios.where('rutina_id').equals(id).toArray()).sort((a, b) => a.orden - b.orden);
@@ -137,6 +106,11 @@ function DetalleRutina({ id }: { id: string }) {
             </div>
           ))}
 
+          <button className="boton" onClick={() => setHaciendoHoy(true)}>
+            <Icono nombre="hoy" /> Hacer hoy
+          </button>
+          {haciendoHoy && <HacerHoy rutina={rutina} alCerrar={() => setHaciendoHoy(false)} />}
+
           {rutina.es_de_fabrica && (
             <p className="nota-pie">Rutina de fábrica. En la Etapa 5 podrás duplicarla y editar tu copia.</p>
           )}
@@ -174,5 +148,47 @@ function FilaEjercicio({ x, e }: { x: RutinaEjercicio; e: Ejercicio | undefined 
         )}
       </details>
     </li>
+  );
+}
+
+/** Planificar esta rutina para hoy: reemplazar, sumar como otra sesión o como extra. */
+function HacerHoy({ rutina, alCerrar }: { rutina: Rutina; alCerrar: () => void }) {
+  const hoy = fechaLocal();
+  const catalogo = useCatalogo();
+  const dia = useLiveQuery(async () => ({ d: await db.diasPlanificados.get(hoy) }), [hoy]);
+  const actual = dia ? (dia.d ?? diaVacio(hoy)) : null;
+  const libreDeRutinas = actual !== null && actual.rutinas.length === 0;
+
+  const listo = async (nuevo: DiaPlanificado) => {
+    await guardarDia(db, nuevo);
+    location.hash = '#/hoy';
+  };
+  const reemplazar = (d: DiaPlanificado) => listo({ ...d, libre: false, rutinas: [{ rutina_id: rutina.id, extras: [] }] });
+
+  // Si hoy no hay nada, no hay nada que preguntar.
+  useEffect(() => {
+    if (libreDeRutinas) reemplazar(actual);
+  }, [libreDeRutinas]);
+
+  if (!actual || !catalogo || libreDeRutinas) return null;
+
+  const nombres = actual.rutinas.map((r) => catalogo.nombre(r.rutina_id)).join(' + ');
+  return (
+    <Hoja titulo="Hacer hoy" subtitulo={`Hoy tienes: ${nombres}`} alCerrar={alCerrar}>
+      <button className="boton" onClick={() => reemplazar(actual)}>
+        Hacer {rutina.nombre} en vez de eso
+      </button>
+      {rutina.sirve_como_extra &&
+        actual.rutinas.map((r, i) =>
+          r.rutina_id === rutina.id || r.extras.includes(rutina.id) ? null : (
+            <button key={i} className="boton-secundario" onClick={() => listo(agregarExtra(actual, i, rutina.id))}>
+              Sumar como extra al final de {catalogo.nombre(r.rutina_id)}
+            </button>
+          ),
+        )}
+      <button className="boton-secundario" onClick={() => listo(agregarRutina(actual, rutina.id))}>
+        Sumar como otra sesión
+      </button>
+    </Hoja>
   );
 }

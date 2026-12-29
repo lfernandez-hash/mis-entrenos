@@ -8,6 +8,7 @@ export default defineConfig({
   reporter: 'list',
   // El WebKit de Windows es lento con IndexedDB (~4 s para la primera carga); en el iPhone no.
   expect: { timeout: 15_000 },
+  timeout: 60_000,
   use: { baseURL: 'http://localhost:4173' },
   webServer: {
     command: 'npx vite preview --port 4173 --strictPort',

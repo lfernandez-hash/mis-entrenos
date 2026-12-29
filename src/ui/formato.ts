@@ -1,6 +1,7 @@
 // Textos visibles y formato de números. Todo en español.
 
 import type { Bloque, Categoria, RutinaEjercicio, Unidad } from '../dominio/tipos';
+import { aFecha, sumarDias, type EstadoDia } from '../dominio/semana';
 
 export const NOMBRE_CATEGORIA: Record<Categoria, string> = {
   fuerza: 'Fuerza',
@@ -81,3 +82,59 @@ export function descanso(seg: number): string | null {
   const s = seg % 60;
   return `${m}:${String(s).padStart(2, '0')}`;
 }
+
+// --- Fechas y semana ---
+
+
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** "2026-12-28" -> "Lun" */
+export function diaCorto(fecha: string): string {
+  return capital(aFecha(fecha).toLocaleDateString('es-CL', { weekday: 'short' }).replace('.', ''));
+}
+
+/** "2026-12-28" -> "Lunes 28 de diciembre" */
+export function fechaLarga(fecha: string): string {
+  return capital(aFecha(fecha).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }));
+}
+
+/** "2026-12-28" -> "28 dic" */
+export function fechaCorta(fecha: string): string {
+  return aFecha(fecha).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }).replace('.', '');
+}
+
+/** Semana del lunes dado: "28 dic – 3 ene" */
+export function rangoSemana(lunes: string): string {
+  return `${fechaCorta(lunes)} – ${fechaCorta(sumarDias(lunes, 6))}`;
+}
+
+/** 135 -> "2 h 15 min", 45 -> "45 min" */
+export function duracion(min: number): string {
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m === 0 ? `${h} h` : `${h} h ${m} min`;
+}
+
+export const NOMBRE_ESTADO: Record<EstadoDia, string> = {
+  sin_plan: 'Sin planificar',
+  descanso: 'Descanso',
+  libre: 'Libre (opcional)',
+  planificado: 'Planificado',
+  en_curso: 'En curso',
+  completado: 'Completado',
+  no_realizado: 'No realizado',
+};
+
+/** Cuándo elegir cada programa de fábrica (sección 5). */
+export const DESCRIPCION_PROGRAMA: Record<string, string> = {
+  TP4: 'Opción principal. Mejor equilibrio entre lo visual y el fútbol.',
+  FB3: 'Solo hay 3 días de gimnasio. Faltar un día afecta menos.',
+  HIB5: 'Hay 5 días y quieres más foco visual. Mejor para la fase 2.',
+  ETP6: 'Máximo volumen. Exige mucha recuperación; poco recomendable en déficit.',
+  ATL4: 'Prioridad en velocidad, salto y arco. Menos volumen de torso.',
+  EXP3: 'Semanas con poco tiempo. Sirve para mantener.',
+  PARON14: 'Para un parón (ej. fiestas): 14 días desde la fecha que elijas. Sesiones de 30-45 min.',
+};
+
+export const PROGRAMA_RECOMENDADO = 'TP4';

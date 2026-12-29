@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Hoy } from './pantallas/Hoy';
 import { Rutinas } from './pantallas/Rutinas';
+import { Semana } from './pantallas/Semana';
 import { Ajustes } from './pantallas/Ajustes';
 import { Proximamente } from './pantallas/Proximamente';
 import { Icono, type NombreIcono } from './componentes/Icono';
@@ -36,7 +37,7 @@ export function App() {
     <div className="app">
       <main className="contenido">
         {pestana === 'hoy' && <Hoy alAjustes={() => ir('ajustes')} />}
-        {pestana === 'semana' && <Proximamente titulo="Semana" etapa={2} detalle="Planificador de lunes a domingo, programas y extras por día." />}
+        {pestana === 'semana' && <Semana />}
         {pestana === 'progreso' && <Proximamente titulo="Progreso" etapa={4} detalle="Métricas de la semana, gráficos por ejercicio y récords." />}
         {pestana === 'rutinas' && <Rutinas />}
         {pestana === 'ajustes' && <Ajustes alVolver={() => ir('hoy')} />}

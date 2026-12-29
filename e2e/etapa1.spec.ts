@@ -4,10 +4,9 @@ test.describe('Etapa 1', () => {
   test.skip(({ browserName }) => browserName !== 'webkit', 'Flujo visual: solo en WebKit');
 
   test('carga los datos de fábrica', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Hoy' })).toBeVisible();
+    await page.goto('/#/ajustes');
     await expect(page.getByText('72 ejercicios · 34 rutinas · 7 programas')).toBeVisible();
-    await page.screenshot({ path: 'e2e/capturas/hoy.png', fullPage: true });
+    await page.screenshot({ path: 'e2e/capturas/ajustes.png', fullPage: true });
   });
 
   test('biblioteca: filtros y detalle de una rutina', async ({ page }) => {

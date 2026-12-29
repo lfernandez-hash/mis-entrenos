@@ -1,34 +1,28 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, fechaLocal } from '../../datos/db';
+import { fechasDeSemana, lunesDe, resumenSemana } from '../../dominio/semana';
+import { EditorDia } from '../componentes/EditorDia';
 import { Icono } from '../componentes/Icono';
-import { useEstadoApp } from '../estadoApp';
-
-function fechaLarga(d = new Date()): string {
-  const t = d.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
-  return t.charAt(0).toUpperCase() + t.slice(1);
-}
-
-function Chequeo({ ok, titulo, detalle }: { ok: boolean | null; titulo: string; detalle: string }) {
-  const estado = ok === null ? 'pendiente' : ok ? 'ok' : 'falta';
-  return (
-    <li className={`chequeo ${estado}`}>
-      <span className="marca" aria-hidden="true">
-        {ok === null ? '…' : ok ? '✓' : '!'}
-      </span>
-      <div>
-        <p className="chequeo-titulo">{titulo}</p>
-        <p className="chequeo-detalle">{detalle}</p>
-      </div>
-    </li>
-  );
-}
+import { estaInstalada } from '../estadoApp';
+import { duracion, fechaLarga } from '../formato';
 
 export function Hoy({ alAjustes }: { alAjustes: () => void }) {
-  const estado = useEstadoApp();
+  const hoy = fechaLocal();
+  const lunes = lunesDe(hoy);
+  const resumen = useLiveQuery(async () => {
+    const fechas = fechasDeSemana(lunes);
+    const [dias, sesiones] = await Promise.all([
+      db.diasPlanificados.where('fecha').between(fechas[0], fechas[6], true, true).toArray(),
+      db.sesiones.where('fecha').between(fechas[0], fechas[6], true, true).toArray(),
+    ]);
+    return resumenSemana(dias, sesiones, lunes);
+  }, [lunes]);
 
   return (
     <section className="pantalla">
       <header className="cabecera">
         <div>
-          <p className="sobretitulo">{fechaLarga()}</p>
+          <p className="sobretitulo">{fechaLarga(hoy)}</p>
           <h1>Hoy</h1>
         </div>
         <button className="boton-icono" onClick={alAjustes} aria-label="Ajustes">
@@ -36,47 +30,26 @@ export function Hoy({ alAjustes }: { alAjustes: () => void }) {
         </button>
       </header>
 
-      <div className="tarjeta destacada">
-        <p className="etiqueta">Etapa 1 · Base</p>
-        <p className="grande">Aquí aparecerá la rutina del día y el botón para empezar.</p>
-        <p className="tenue">Eso llega en la Etapa 2. Por ahora, revisa que la base funcione en tu iPhone:</p>
-      </div>
+      {!estaInstalada() && (
+        <div className="tarjeta aviso-instalar">
+          <p className="chequeo-titulo">Instálala para no perder datos</p>
+          <p className="chequeo-detalle">En Safari: botón Compartir → "Agregar a inicio". Luego ábrela desde el ícono.</p>
+        </div>
+      )}
 
-      {estado && (
-        <ul className="lista-chequeos">
-          <Chequeo
-            ok={estado.ejercicios > 0 && estado.rutinas > 0 && estado.programas > 0}
-            titulo="Datos cargados"
-            detalle={`${estado.ejercicios} ejercicios · ${estado.rutinas} rutinas · ${estado.programas} programas`}
-          />
-          <Chequeo
-            ok={estado.instalada}
-            titulo={estado.instalada ? 'Instalada en el inicio' : 'Falta instalarla'}
-            detalle={
-              estado.instalada
-                ? 'Abierta desde su ícono, como app.'
-                : 'En Safari: botón Compartir → "Agregar a inicio". Luego ábrela desde el ícono.'
-            }
-          />
-          <Chequeo
-            ok={estado.sinInternet}
-            titulo="Funciona sin internet"
-            detalle={
-              estado.sinInternet
-                ? 'Prueba: activa el modo avión y ciérrala y ábrela.'
-                : 'Se prepara la primera vez que se abre con internet.'
-            }
-          />
-          <Chequeo
-            ok={estado.almacenamientoProtegido}
-            titulo="Datos protegidos"
-            detalle={
-              estado.almacenamientoProtegido
-                ? 'El teléfono no borrará tus datos por desuso.'
-                : 'iPhone lo concede al usar la app instalada. Igual habrá respaldo en la Etapa 5.'
-            }
-          />
-        </ul>
+      <EditorDia fecha={hoy} modo="hoy" />
+
+      {resumen && (
+        <a className="tarjeta fila-resumen" href="#/semana">
+          <div className="fila-texto">
+            <p className="sobretitulo">Esta semana</p>
+            <p className="grande">
+              {resumen.hechas} de {resumen.planificadas} {resumen.planificadas === 1 ? 'sesión' : 'sesiones'}
+            </p>
+            <p className="tenue">{duracion(resumen.minutos)} entrenados</p>
+          </div>
+          <Icono nombre="adelante" />
+        </a>
       )}
     </section>
   );

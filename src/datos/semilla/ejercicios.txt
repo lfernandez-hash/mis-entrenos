@@ -1,0 +1,74 @@
+# Catálogo de ejercicios. Formato: E|id|nombre|músculo principal|secundarios|tipo de carga|incremento_kg|alternativas|clave técnica
+# Copiado de contexto_app_entrenamientos.txt (secciones 7 y 16.3).
+E|press_banca|Press banca|pecho|triceps,hombro_frontal|barra|2.5|press_inclinado_mancuernas|Escápulas atrás, pies firmes y baja con control.
+E|press_inclinado_mancuernas|Press inclinado con mancuernas|pecho|triceps,hombro_frontal|mancuernas|2|press_banca|Banco a 30 grados y codos cerca de 45 grados del torso.
+E|aperturas_polea|Aperturas en polea|pecho|-|maquina|2.5|press_inclinado_mancuernas|Codos algo flexionados; junta sin adelantar los hombros.
+E|press_hombro_mancuernas|Press de hombro con mancuernas|hombro_frontal|triceps,hombro_lateral|mancuernas|2|press_inclinado_mancuernas|Costillas abajo y sin arquear la espalda.
+E|elevaciones_laterales|Elevaciones laterales|hombro_lateral|-|mancuernas|1|press_hombro_mancuernas|Sube hasta la altura del hombro, sin impulso.
+E|extension_triceps_polea|Extensión de tríceps en polea|triceps|-|maquina|2.5|press_banca|Codos quietos al costado y extensión completa.
+E|dominadas|Dominadas|espalda|biceps|corporal|2.5|jalon_pecho|Lleva los codos hacia abajo, sin balanceo.
+E|jalon_pecho|Jalón al pecho|espalda|biceps|maquina|5|dominadas|Pecho alto y barra hacia la clavícula.
+E|remo_barra|Remo con barra|espalda|biceps,hombro_posterior|barra|2.5|remo_polea|Espalda neutra y tira hacia el ombligo.
+E|remo_polea|Remo en polea|espalda|biceps,hombro_posterior|maquina|5|remo_barra|Tronco quieto y pausa breve atrás.
+E|face_pull|Face pull|hombro_posterior|espalda|maquina|2.5|remo_polea|Tira hacia la cara, abriendo los codos.
+E|curl_biceps|Curl de bíceps|biceps|-|mancuernas|1|jalon_pecho|Codos quietos y bajada lenta.
+E|peso_muerto_rumano|Peso muerto rumano con barra|isquios|gluteo|barra|5|curl_femoral_maquina,hip_thrust|Cadera atrás, espalda neutra y bajada de 3 s.
+E|zancada_inversa|Zancada inversa con mancuernas|gluteo|cuadriceps|mancuernas|2|bulgara|Paso atrás largo; empuja con la pierna de delante.
+E|puente_gluteo_barra|Puente de glúteo con barra|gluteo|isquios|barra|5|hip_thrust|Mentón al pecho, pelvis neutra y pausa de 1 s arriba.
+E|hip_thrust|Hip thrust con barra|gluteo|isquios|barra|5|puente_gluteo_barra|Espalda alta en el banco; no arquees la lumbar.
+E|curl_femoral_deslizante|Curl femoral con deslizamiento|isquios|gluteo|sin_carga|-|curl_femoral_maquina|Cadera arriba y talones lentos, sin perder el puente.
+E|curl_femoral_maquina|Curl femoral en máquina|isquios|-|maquina|2.5|curl_femoral_deslizante|Cadera pegada al apoyo y vuelta lenta.
+E|sentadilla|Sentadilla con barra|cuadriceps|gluteo|barra|5|prensa|Pie completo apoyado y tronco firme.
+E|prensa|Prensa de piernas|cuadriceps|gluteo|maquina|10|sentadilla|Baja sin despegar la pelvis del respaldo.
+E|bulgara|Sentadilla búlgara con mancuernas|cuadriceps|gluteo|mancuernas|2|zancada_inversa|Peso en la pierna de delante y bajada controlada.
+E|nordico|Curl nórdico|isquios|-|sin_carga|-|curl_femoral_maquina|Baja lo más lento posible; ayúdate con las manos al subir.
+E|copenhague|Plancha Copenhague|aductores|core|sin_carga|-|plancha_lateral_elevacion|Empieza con la rodilla apoyada en el banco; cadera alta.
+E|gemelos_pie|Elevación de gemelos de pie|gemelos|-|maquina|5|salto_reactivo|Recorrido completo y pausa arriba.
+E|salto_lateral|Salto lateral a una pierna|potencia|gluteo|sin_carga|-|desplazamiento_lateral|Empuja hacia el lado y aterriza 1 s estable.
+E|salto_cajon|Salto al cajón|potencia|cuadriceps|sin_carga|-|salto_reactivo|Aterriza suave y baja caminando.
+E|salto_reactivo|Saltos reactivos|potencia|gemelos|sin_carga|-|salto_cajon|Contacto corto con el suelo y tobillo firme.
+E|lanzamiento_balon_medicinal|Lanzamiento de balón medicinal|potencia|core|sin_carga|-|salto_cajon|Impulsa desde la cadera; máxima velocidad.
+E|press_pallof|Press Pallof con banda|core|-|banda|-|arrastre_cuadrupedia|Empuja sin dejar que la banda te gire.
+E|plancha_lateral_elevacion|Plancha lateral con elevación de pierna|core|gluteo|sin_carga|-|copenhague|Cuerpo alineado y cadera alta.
+E|get_up_mancuerna|Get-up con mancuerna|core|-|mancuerna|1|situp_una_mano|Brazo vertical y mirada a la mancuerna.
+E|lenador_mancuerna|Leñador con mancuerna|core|-|mancuerna|1|lenador_semiarrodillado|Gira con la cadera, con control.
+E|situp_mancuerna_arriba|Sit-up con mancuerna arriba|core|-|mancuerna|1|situp_una_mano|Mancuerna sobre los hombros y bajada lenta.
+E|arrastre_cuadrupedia|Arrastre en cuadrupedia|core|-|mancuerna|1|press_pallof|Arrastra sin que gire la cadera.
+E|situp_una_mano|Sit-up a una mano|core|-|mancuerna|1|situp_mancuerna_arriba|Sube sin inclinarte hacia un lado.
+E|lenador_semiarrodillado|Leñador semiarrodillado|core|-|mancuerna|1|lenador_mancuerna|Cadera estable y giro controlado.
+E|barrido_cadera_goma|Barrido de cadera con goma, tumbado|movilidad|-|banda|-|cadera_90_90|Lumbar en el suelo; la pierna vuelve más lento.
+E|rotacion_cadera_sentado|Rotación interna y externa de cadera, sentado|movilidad|-|sin_carga|-|cadera_90_90|Gira solo la cadera, tronco erguido.
+E|flexion_cadera_carga|Flexión activa de cadera con carga ligera|movilidad|-|sin_carga|-|rotacion_cadera_sentado|Pausa de 1 s arriba, sin mover la lumbar.
+E|cadera_90_90|90/90 con cambio de lado|movilidad|-|sin_carga|-|rotacion_cadera_sentado|Tronco alto y movimiento lento. Una repetición = un cambio.
+E|balanceo_semiarrodillado|Balanceo en semiarrodillado con apoyo|movilidad|-|sin_carga|-|barrido_cadera_goma|Aprieta el glúteo de la rodilla apoyada.
+E|tobillo_dinamico|Movilidad dinámica de tobillo|movilidad|-|sin_carga|-|calentamiento_general|Rodilla adelante sin despegar el talón.
+E|activacion_gluteo_banda|Activación de glúteo con mini banda|movilidad|-|banda|-|bisagra_corporal|Rodillas afuera y pelvis estable.
+E|bisagra_corporal|Bisagra de cadera con peso corporal|movilidad|-|sin_carga|-|activacion_gluteo_banda|Cadera atrás y espalda neutra.
+E|aproximacion|Series de aproximación|calentamiento|-|sin_carga|-|calentamiento_general|Del ejercicio pesado que sigue, de ligero a moderado.
+E|calentamiento_general|Calentamiento general|calentamiento|-|sin_carga|-|cardio_suave|Sube pulsaciones y mueve las articulaciones que usarás.
+E|salida_corta|Salidas cortas|velocidad|-|sin_carga|-|sprint|Primeros pasos potentes.
+E|sprint|Sprint corto|velocidad|-|sin_carga|-|salida_corta|Máxima velocidad y descanso completo.
+E|sprint_suave|Sprint suave|velocidad|-|sin_carga|-|calentamiento_general|Cerca del 70 % de tu velocidad.
+E|cambio_direccion|Cambio de dirección|velocidad|-|sin_carga|-|desplazamiento_lateral|Baja la cadera para frenar y sal rápido.
+E|intervalo_15_15|Intervalos 15/15|cardio|-|sin_carga|-|cardio_suave|15 s fuerte y 15 s suave, sin llegar al máximo.
+E|cardio_suave|Cardio suave|cardio|-|sin_carga|-|calentamiento_general|Debes poder conversar.
+E|desplazamiento_lateral|Desplazamiento lateral de arquero|arquero|-|sin_carga|-|cambio_direccion|Postura baja, sin cruzar los pies.
+E|reaccion_pared|Reacción con pelota y pared|arquero|-|sin_carga|-|desplazamiento_lateral|Cambia la distancia y el ángulo del rebote.
+E|vuelo_lateral|Vuelo lateral técnico|arquero|-|sin_carga|-|salto_lateral|Superficie blanda; cae de costado, no sobre el codo.
+E|curl_martillo|Curl martillo|biceps|antebrazo|mancuernas|1|curl_biceps|Pulgares arriba y codos quietos.
+E|elevacion_piernas_colgado|Elevación de piernas colgado|core|-|sin_carga|-|rueda_abdominal|Sube la pelvis hacia el pecho, sin balanceo.
+E|crunch_polea|Crunch en polea alta|core|-|maquina|2.5|elevacion_piernas_colgado|Enrolla la columna; la cadera no se mueve.
+E|rueda_abdominal|Rueda abdominal|core|-|sin_carga|-|crunch_polea|Costillas abajo; avanza solo hasta donde no se arquee la lumbar.
+E|flexiones|Flexiones de brazos|pecho|triceps,hombro_frontal|corporal|2.5|press_banca|Cuerpo en bloque y pecho cerca del suelo.
+E|pullover_polea|Pullover en polea|espalda|-|maquina|2.5|jalon_pecho|Brazos casi rectos; lleva la barra hasta los muslos.
+E|pajaros_mancuernas|Pájaros con mancuernas|hombro_posterior|espalda|mancuernas|1|face_pull|Torso inclinado; abre los brazos sin subir los hombros.
+E|rotacion_externa_polea|Rotación externa en polea|manguito|hombro_posterior|maquina|1|face_pull|Codo pegado al costado; gira despacio.
+E|abduccion_maquina|Abducción de cadera en máquina|gluteo|-|maquina|5|activacion_gluteo_banda|Torso algo inclinado adelante y vuelta lenta.
+E|puente_gluteo_una_pierna|Puente de glúteo a una pierna|gluteo|isquios|corporal|2.5|puente_gluteo_barra|Pelvis nivelada y pausa de 1 s arriba.
+E|aduccion_maquina|Aducción de cadera en máquina|aductores|-|maquina|5|copenhague|Recorrido cómodo y vuelta controlada.
+E|gemelos_sentado|Gemelos sentado|gemelos|-|maquina|5|gemelos_pie|Pausa abajo estirando y arriba apretando.
+E|elevacion_tibial|Elevación de tibial contra la pared|tibial|-|sin_carga|-|tobillo_dinamico|Espalda en la pared, talones adelante; sube las puntas.
+E|colgarse_barra|Colgarse de la barra|antebrazo|espalda|sin_carga|-|paseo_granjero|Hombros activos; no quedes colgado de las articulaciones.
+E|paseo_granjero|Paseo del granjero|antebrazo|core|mancuernas|2|colgarse_barra|Camina erguido, pasos cortos y mancuernas quietas.
+E|curl_muneca|Curl de muñeca|antebrazo|-|mancuernas|1|colgarse_barra|Antebrazo apoyado; mueve solo la muñeca.
+E|cuello_isometrico|Isométrico de cuello con la mano|cuello|-|sin_carga|-|-|Una serie por dirección: adelante, atrás y cada lado. Empuja al 50 % sin mover la cabeza.

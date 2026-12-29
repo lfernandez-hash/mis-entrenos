@@ -1,0 +1,221 @@
+# Rutinas. R|id|nombre|categoría|descripción  /  X|rutina|orden|bloque|ejercicio|series|mín|máx|unidad|por_lado|descanso_seg|rir_mín|rir_máx
+# Copiado de contexto_app_entrenamientos.txt (secciones 6 y 16.3).
+R|TORSO_A|Torso A|fuerza|Pecho y espalda con cargas altas, más hombros y brazos
+X|TORSO_A|1|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|TORSO_A|2|principal|press_banca|3|6|8|reps|N|150|1|2
+X|TORSO_A|3|principal|remo_barra|3|8|10|reps|N|120|1|2
+X|TORSO_A|4|principal|press_hombro_mancuernas|3|8|10|reps|N|120|1|2
+X|TORSO_A|5|principal|jalon_pecho|3|8|12|reps|N|90|1|2
+X|TORSO_A|6|accesorio|elevaciones_laterales|3|12|15|reps|N|60|1|2
+X|TORSO_A|7|accesorio|curl_biceps|2|10|12|reps|N|60|1|2
+X|TORSO_A|8|accesorio|extension_triceps_polea|2|10|12|reps|N|60|1|2
+
+R|PIERNA_A|Pierna A - Fuerza|fuerza|Bisagra de cadera, unilateral, isquios y core
+X|PIERNA_A|1|calentamiento|tobillo_dinamico|1|8|8|reps|S|0|-|-
+X|PIERNA_A|2|calentamiento|cadera_90_90|1|6|6|reps|S|0|-|-
+X|PIERNA_A|3|calentamiento|activacion_gluteo_banda|2|10|10|reps|S|30|-|-
+X|PIERNA_A|4|calentamiento|bisagra_corporal|1|8|8|reps|N|0|-|-
+X|PIERNA_A|5|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|PIERNA_A|6|principal|peso_muerto_rumano|4|5|5|reps|N|150|2|3
+X|PIERNA_A|7|principal|zancada_inversa|3|6|6|reps|S|105|2|3
+X|PIERNA_A|8|principal|puente_gluteo_barra|4|8|8|reps|N|90|2|2
+X|PIERNA_A|9|accesorio|curl_femoral_deslizante|3|8|8|reps|N|75|2|2
+X|PIERNA_A|10|core|press_pallof|3|8|8|reps|S|50|-|-
+X|PIERNA_A|11|core|plancha_lateral_elevacion|3|6|6|reps|S|50|-|-
+
+R|TORSO_B|Torso B|hipertrofia|Espalda y pecho con más repeticiones, hombro lateral y posterior
+X|TORSO_B|1|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|TORSO_B|2|principal|dominadas|3|6|10|reps|N|150|1|2
+X|TORSO_B|3|principal|press_inclinado_mancuernas|3|8|12|reps|N|120|1|2
+X|TORSO_B|4|principal|remo_polea|3|10|12|reps|N|90|1|2
+X|TORSO_B|5|accesorio|aperturas_polea|3|12|15|reps|N|60|1|2
+X|TORSO_B|6|accesorio|elevaciones_laterales|3|12|15|reps|N|60|1|2
+X|TORSO_B|7|accesorio|face_pull|3|15|15|reps|N|60|1|2
+
+R|PIERNA_B|Pierna B - Potencia y arquero|potencia|Saltos con frescura, cuádriceps y prevención
+X|PIERNA_B|1|calentamiento|calentamiento_general|1|5|5|min|N|0|-|-
+X|PIERNA_B|2|calentamiento|cadera_90_90|1|6|6|reps|S|0|-|-
+X|PIERNA_B|3|potencia|salto_lateral|3|4|4|reps|S|90|-|-
+X|PIERNA_B|4|potencia|salto_cajon|3|4|4|reps|N|90|-|-
+X|PIERNA_B|5|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|PIERNA_B|6|principal|sentadilla|4|5|5|reps|N|150|2|3
+X|PIERNA_B|7|principal|bulgara|3|8|8|reps|S|90|1|2
+X|PIERNA_B|8|accesorio|nordico|3|4|6|reps|N|90|-|-
+X|PIERNA_B|9|accesorio|copenhague|2|6|6|reps|S|60|-|-
+X|PIERNA_B|10|accesorio|gemelos_pie|3|10|12|reps|N|60|1|2
+
+R|FULL_A|Cuerpo completo A|fuerza|Sentadilla, banca y remo
+X|FULL_A|1|calentamiento|calentamiento_general|1|5|5|min|N|0|-|-
+X|FULL_A|2|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|FULL_A|3|principal|sentadilla|3|5|8|reps|N|150|2|3
+X|FULL_A|4|principal|press_banca|3|6|10|reps|N|120|1|2
+X|FULL_A|5|principal|remo_barra|3|8|10|reps|N|120|1|2
+X|FULL_A|6|accesorio|curl_femoral_deslizante|3|8|8|reps|N|75|2|2
+X|FULL_A|7|accesorio|elevaciones_laterales|3|12|15|reps|N|60|1|2
+X|FULL_A|8|core|press_pallof|2|8|8|reps|S|45|-|-
+
+R|FULL_B|Cuerpo completo B|fuerza|Bisagra, dominadas y hombro
+X|FULL_B|1|calentamiento|calentamiento_general|1|5|5|min|N|0|-|-
+X|FULL_B|2|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|FULL_B|3|principal|peso_muerto_rumano|3|5|8|reps|N|150|2|3
+X|FULL_B|4|principal|dominadas|3|6|10|reps|N|120|1|2
+X|FULL_B|5|principal|press_hombro_mancuernas|3|8|10|reps|N|120|1|2
+X|FULL_B|6|principal|bulgara|3|8|8|reps|S|90|1|2
+X|FULL_B|7|accesorio|aperturas_polea|3|12|15|reps|N|60|1|2
+X|FULL_B|8|accesorio|curl_biceps|2|10|12|reps|N|60|1|2
+X|FULL_B|9|accesorio|copenhague|2|6|6|reps|S|60|-|-
+
+R|FULL_C|Cuerpo completo C|hipertrofia|Glúteo, pecho inclinado e isquios
+X|FULL_C|1|calentamiento|calentamiento_general|1|5|5|min|N|0|-|-
+X|FULL_C|2|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|FULL_C|3|principal|hip_thrust|3|6|10|reps|N|120|1|2
+X|FULL_C|4|principal|press_inclinado_mancuernas|3|8|12|reps|N|120|1|2
+X|FULL_C|5|principal|remo_polea|3|10|12|reps|N|90|1|2
+X|FULL_C|6|principal|prensa|3|8|12|reps|N|120|1|2
+X|FULL_C|7|accesorio|nordico|2|4|6|reps|N|90|-|-
+X|FULL_C|8|accesorio|elevaciones_laterales|3|12|15|reps|N|60|1|2
+X|FULL_C|9|accesorio|extension_triceps_polea|2|10|12|reps|N|60|1|2
+X|FULL_C|10|accesorio|gemelos_pie|3|10|12|reps|N|60|1|2
+
+R|EMPUJE|Empuje|hipertrofia|Pecho, hombro y tríceps
+X|EMPUJE|1|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|EMPUJE|2|principal|press_banca|3|6|8|reps|N|150|1|2
+X|EMPUJE|3|principal|press_inclinado_mancuernas|3|8|12|reps|N|120|1|2
+X|EMPUJE|4|principal|press_hombro_mancuernas|3|8|10|reps|N|120|1|2
+X|EMPUJE|5|accesorio|elevaciones_laterales|3|12|15|reps|N|60|1|2
+X|EMPUJE|6|accesorio|extension_triceps_polea|3|10|12|reps|N|60|1|2
+
+R|TIRON|Tirón|hipertrofia|Espalda, hombro posterior y bíceps
+X|TIRON|1|calentamiento|aproximacion|2|5|8|reps|N|60|-|-
+X|TIRON|2|principal|dominadas|3|6|10|reps|N|150|1|2
+X|TIRON|3|principal|remo_barra|3|8|10|reps|N|120|1|2
+X|TIRON|4|principal|remo_polea|3|10|12|reps|N|90|1|2
+X|TIRON|5|accesorio|face_pull|3|15|15|reps|N|60|1|2
+X|TIRON|6|accesorio|curl_biceps|3|10|12|reps|N|60|1|2
+
+R|EXPRESS_TORSO|Express torso|express|Lo esencial de torso con poco tiempo
+X|EXPRESS_TORSO|1|calentamiento|aproximacion|1|5|8|reps|N|60|-|-
+X|EXPRESS_TORSO|2|principal|press_banca|3|6|10|reps|N|90|1|2
+X|EXPRESS_TORSO|3|principal|dominadas|3|6|10|reps|N|90|1|2
+X|EXPRESS_TORSO|4|principal|press_hombro_mancuernas|2|8|10|reps|N|75|1|2
+X|EXPRESS_TORSO|5|principal|remo_polea|2|10|12|reps|N|75|1|2
+X|EXPRESS_TORSO|6|accesorio|elevaciones_laterales|2|12|15|reps|N|45|1|2
+
+R|EXPRESS_PIERNA|Express pierna|express|Lo esencial de pierna con poco tiempo
+X|EXPRESS_PIERNA|1|calentamiento|calentamiento_general|1|4|4|min|N|0|-|-
+X|EXPRESS_PIERNA|2|calentamiento|aproximacion|1|5|8|reps|N|60|-|-
+X|EXPRESS_PIERNA|3|principal|sentadilla|3|5|8|reps|N|120|2|3
+X|EXPRESS_PIERNA|4|principal|peso_muerto_rumano|3|6|8|reps|N|120|2|3
+X|EXPRESS_PIERNA|5|accesorio|nordico|2|4|6|reps|N|75|-|-
+X|EXPRESS_PIERNA|6|accesorio|copenhague|2|6|6|reps|S|45|-|-
+
+R|POTENCIA|Potencia|potencia|Pocas repeticiones, máxima intención, descanso completo
+X|POTENCIA|1|calentamiento|calentamiento_general|1|8|8|min|N|0|-|-
+X|POTENCIA|2|potencia|salto_cajon|4|3|3|reps|N|90|-|-
+X|POTENCIA|3|potencia|salto_reactivo|3|5|5|reps|N|90|-|-
+X|POTENCIA|4|potencia|salto_lateral|3|4|4|reps|S|90|-|-
+X|POTENCIA|5|potencia|lanzamiento_balon_medicinal|4|4|4|reps|N|75|-|-
+
+R|VELOCIDAD|Velocidad|campo|Sprints cortos con descanso completo; parar si baja la velocidad
+X|VELOCIDAD|1|calentamiento|calentamiento_general|1|10|10|min|N|0|-|-
+X|VELOCIDAD|2|campo|salida_corta|4|5|5|metros|N|60|-|-
+X|VELOCIDAD|3|campo|sprint|6|10|20|metros|N|90|-|-
+X|VELOCIDAD|4|campo|cambio_direccion|4|10|10|metros|S|90|-|-
+
+R|INTERVALOS|Resistencia por intervalos|cardio|15 s fuertes y 15 s suaves, en 2 bloques
+X|INTERVALOS|1|calentamiento|calentamiento_general|1|8|8|min|N|0|-|-
+X|INTERVALOS|2|cardio|intervalo_15_15|2|6|6|min|N|180|-|-
+X|INTERVALOS|3|cardio|cardio_suave|1|5|5|min|N|0|-|-
+
+R|CARDIO_SUAVE|Cardio suave|cardio|Ritmo en el que puedes conversar: bici, caminata inclinada o trote
+X|CARDIO_SUAVE|1|cardio|cardio_suave|1|25|35|min|N|0|-|-
+
+R|ARQUERO|Arquero en campo|campo|Desplazamiento, reacción y vuelo sobre superficie blanda
+X|ARQUERO|1|calentamiento|calentamiento_general|1|8|8|min|N|0|-|-
+X|ARQUERO|2|campo|desplazamiento_lateral|4|10|10|seg|S|45|-|-
+X|ARQUERO|3|campo|reaccion_pared|4|30|30|seg|N|45|-|-
+X|ARQUERO|4|campo|vuelo_lateral|4|3|3|reps|S|75|-|-
+
+R|VUELTA|Vuelta al fútbol|campo|Activación, movilidad y sprints suaves
+X|VUELTA|1|calentamiento|calentamiento_general|1|8|8|min|N|0|-|-
+X|VUELTA|2|movilidad|tobillo_dinamico|2|8|8|reps|S|20|-|-
+X|VUELTA|3|movilidad|cadera_90_90|2|6|6|reps|N|30|-|-
+X|VUELTA|4|movilidad|activacion_gluteo_banda|2|10|10|reps|S|30|-|-
+X|VUELTA|5|campo|sprint_suave|5|20|20|metros|N|60|-|-
+
+R|CADERA_COMPLETA|Cadera completa|movilidad|Cinco ejercicios, en este orden
+X|CADERA_COMPLETA|1|movilidad|barrido_cadera_goma|2|8|10|reps|S|30|-|-
+X|CADERA_COMPLETA|2|movilidad|rotacion_cadera_sentado|2|8|10|reps|S|30|-|-
+X|CADERA_COMPLETA|3|movilidad|flexion_cadera_carga|2|8|8|reps|S|40|-|-
+X|CADERA_COMPLETA|4|movilidad|cadera_90_90|2|6|6|reps|N|30|-|-
+X|CADERA_COMPLETA|5|movilidad|balanceo_semiarrodillado|2|30|40|seg|S|30|-|-
+
+R|CADERA_REDUCIDA|Cadera reducida|movilidad|Tres ejercicios con menos volumen
+X|CADERA_REDUCIDA|1|movilidad|barrido_cadera_goma|1|8|10|reps|S|30|-|-
+X|CADERA_REDUCIDA|2|movilidad|cadera_90_90|2|6|6|reps|N|30|-|-
+X|CADERA_REDUCIDA|3|movilidad|balanceo_semiarrodillado|1|30|40|seg|S|30|-|-
+
+R|CADERA_MINIMA|Cadera mínima|movilidad|Una serie de dos ejercicios, solo para soltar
+X|CADERA_MINIMA|1|movilidad|cadera_90_90|1|6|6|reps|N|30|-|-
+X|CADERA_MINIMA|2|movilidad|balanceo_semiarrodillado|1|30|40|seg|S|30|-|-
+
+R|CORE_A|Core A|core|Estabilidad, rotación y antirotación
+X|CORE_A|1|core|get_up_mancuerna|3|3|3|reps|S|60|-|-
+X|CORE_A|2|core|lenador_mancuerna|3|8|8|reps|S|45|-|-
+X|CORE_A|3|core|arrastre_cuadrupedia|3|6|6|reps|S|45|-|-
+
+R|CORE_B|Core B|core|Control de tronco, flexión lateral y rotación
+X|CORE_B|1|core|situp_mancuerna_arriba|3|8|10|reps|N|45|-|-
+X|CORE_B|2|core|situp_una_mano|3|6|8|reps|S|45|-|-
+X|CORE_B|3|core|lenador_semiarrodillado|3|8|8|reps|S|45|-|-
+
+R|EXTRA_BRAZOS|Extra brazos|extra|Bíceps, tríceps y antebrazo
+X|EXTRA_BRAZOS|1|accesorio|curl_biceps|2|10|12|reps|N|60|1|2
+X|EXTRA_BRAZOS|2|accesorio|extension_triceps_polea|2|10|12|reps|N|60|1|2
+X|EXTRA_BRAZOS|3|accesorio|curl_martillo|2|10|12|reps|N|60|1|2
+
+R|EXTRA_ABDOMEN|Extra abdomen|extra|Flexión de tronco y antiextensión
+X|EXTRA_ABDOMEN|1|core|elevacion_piernas_colgado|3|8|12|reps|N|60|-|-
+X|EXTRA_ABDOMEN|2|core|crunch_polea|3|10|15|reps|N|60|1|2
+X|EXTRA_ABDOMEN|3|core|rueda_abdominal|2|6|10|reps|N|60|-|-
+
+R|EXTRA_PECHO|Extra pecho|extra|Más volumen de pecho sin cargar los hombros
+X|EXTRA_PECHO|1|accesorio|aperturas_polea|2|12|15|reps|N|60|1|2
+X|EXTRA_PECHO|2|accesorio|flexiones|2|10|20|reps|N|60|1|2
+
+R|EXTRA_ESPALDA|Extra espalda|extra|Dorsal con poca fatiga lumbar
+X|EXTRA_ESPALDA|1|accesorio|jalon_pecho|2|10|12|reps|N|75|1|2
+X|EXTRA_ESPALDA|2|accesorio|pullover_polea|2|12|15|reps|N|60|1|2
+
+R|EXTRA_HOMBRO|Extra hombro|extra|Hombro lateral, posterior y manguito: anchura y hombro sano para lanzar y caer
+X|EXTRA_HOMBRO|1|accesorio|elevaciones_laterales|2|12|15|reps|N|60|1|2
+X|EXTRA_HOMBRO|2|accesorio|pajaros_mancuernas|2|12|15|reps|N|60|1|2
+X|EXTRA_HOMBRO|3|accesorio|rotacion_externa_polea|2|12|15|reps|S|45|2|3
+
+R|EXTRA_GLUTEO|Extra glúteo|extra|Glúteo medio y unilateral, clave en las voladas
+X|EXTRA_GLUTEO|1|accesorio|abduccion_maquina|2|12|15|reps|N|60|1|2
+X|EXTRA_GLUTEO|2|accesorio|puente_gluteo_una_pierna|2|10|12|reps|S|60|1|2
+
+R|EXTRA_ISQUIOS|Extra isquios|extra|Isquios fuertes y protegidos
+X|EXTRA_ISQUIOS|1|accesorio|curl_femoral_maquina|3|10|12|reps|N|60|1|2
+X|EXTRA_ISQUIOS|2|accesorio|nordico|2|4|6|reps|N|90|-|-
+
+R|EXTRA_ADUCTORES|Extra aductores|extra|Ingle fuerte para estirarse en las voladas
+X|EXTRA_ADUCTORES|1|accesorio|copenhague|2|6|6|reps|S|60|-|-
+X|EXTRA_ADUCTORES|2|accesorio|aduccion_maquina|2|12|15|reps|N|60|1|2
+
+R|EXTRA_GEMELOS|Extra gemelos y tibial|extra|Pantorrilla completa y tobillo resistente
+X|EXTRA_GEMELOS|1|accesorio|gemelos_pie|3|10|12|reps|N|60|1|2
+X|EXTRA_GEMELOS|2|accesorio|gemelos_sentado|2|12|15|reps|N|60|1|2
+X|EXTRA_GEMELOS|3|accesorio|elevacion_tibial|2|15|20|reps|N|45|-|-
+
+R|EXTRA_AGARRE|Extra agarre|extra|Manos y antebrazos fuertes para blocar
+X|EXTRA_AGARRE|1|accesorio|colgarse_barra|3|20|40|seg|N|60|-|-
+X|EXTRA_AGARRE|2|accesorio|paseo_granjero|3|30|40|seg|N|75|-|-
+X|EXTRA_AGARRE|3|accesorio|curl_muneca|2|15|20|reps|N|45|1|2
+
+R|EXTRA_CUELLO|Extra cuello|extra|Isométricos suaves en 4 direcciones
+X|EXTRA_CUELLO|1|accesorio|cuello_isometrico|4|15|20|seg|N|20|-|-
+
+R|EXTRA_CARDIO|Extra cardio suave|extra|Al final de las pesas, a ritmo de conversación
+X|EXTRA_CARDIO|1|cardio|cardio_suave|1|10|15|min|N|0|-|-

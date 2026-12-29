@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dev-dist/
+e2e/resultados/
+e2e/capturas/
+playwright-report/
+*.log
+.claude/settings.local.json
+
+# La especificación tiene datos personales (objetivos, contexto): queda solo en este PC.
+# El repositorio es público para poder publicar en GitHub Pages.
+contexto_app_entrenamientos.txt

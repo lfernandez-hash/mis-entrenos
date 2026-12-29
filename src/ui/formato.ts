@@ -138,3 +138,22 @@ export const DESCRIPCION_PROGRAMA: Record<string, string> = {
 };
 
 export const PROGRAMA_RECOMENDADO = 'TP4';
+
+// --- Series ---
+
+const UNIDAD_CORTA: Record<Unidad, string> = { reps: 'reps', seg: 's', min: 'min', metros: 'm' };
+
+export function unidadCorta(u: Unidad): string {
+  return UNIDAD_CORTA[u];
+}
+
+/** "60 kg × 8", "Roja × 12", "× 40 s", "-20 kg × 6" */
+export function textoSerie(
+  s: { peso_kg: number | null; texto_banda: string | null; valor: number | null },
+  unidad: Unidad,
+): string {
+  const valor = s.valor === null ? '–' : unidad === 'reps' ? numeroEs(s.valor) : `${numeroEs(s.valor)} ${UNIDAD_CORTA[unidad]}`;
+  if (s.peso_kg !== null) return `${numeroEs(s.peso_kg)} kg × ${valor}`;
+  if (s.texto_banda) return `${s.texto_banda} × ${valor}`;
+  return unidad === 'reps' ? `${valor} reps` : valor;
+}

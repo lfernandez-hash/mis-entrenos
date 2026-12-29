@@ -19,4 +19,18 @@ test('abre y muestra las rutinas en modo avión', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Usar programa' }).click();
   await page.getByRole('button', { name: /Torso \/ Pierna 4 días/ }).click();
   await expect(page.locator('.fila-dia').first()).toContainText('Torso A');
+
+  // Y un entrenamiento completo, de principio a fin, sin internet.
+  await page.goto('/#/rutinas/CARDIO_SUAVE');
+  await page.getByRole('button', { name: 'Hacer hoy' }).click();
+  // Hoy ya tiene la rutina de TP4: hacer el cardio en vez de eso.
+  await page.getByRole('button', { name: /en vez de eso/ }).click();
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.locator('.boton-marcar').click(); // una sola serie
+  await expect(page.getByText('¡Todo hecho!')).toBeVisible();
+  await page.getByRole('button', { name: 'Terminar entrenamiento' }).click();
+  await page.getByRole('button', { name: 'Terminar', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Cardio suave' })).toBeVisible();
+  await page.getByRole('link', { name: 'Listo' }).click();
+  await expect(page.getByRole('link', { name: /Hecha/ })).toBeVisible();
 });

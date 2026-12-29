@@ -151,6 +151,11 @@ export interface Sesion {
   esfuerzo: number | null;
   nota: string;
   fase: Fase;
+  /**
+   * Descanso en marcha: hora de término (ms) y duración total. Se guarda la hora de
+   * término y no los segundos que faltan, porque el iPhone pausa la app en segundo plano.
+   */
+  descanso: { hasta: number; segundos: number } | null;
 }
 
 export interface SesionEjercicio {

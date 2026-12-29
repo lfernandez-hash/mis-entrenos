@@ -39,6 +39,7 @@ function sesion(parcial: Partial<Sesion>): Sesion {
     esfuerzo: null,
     nota: '',
     fase: 'perder_grasa',
+    descanso: null,
     ...parcial,
   };
 }

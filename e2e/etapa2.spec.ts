@@ -92,13 +92,6 @@ test.describe('Etapa 2', () => {
     await expect(page.getByText('0 de 1 sesión')).toBeVisible();
     await page.screenshot({ path: 'e2e/capturas/hoy.png', animations: 'disabled', fullPage: true });
 
-    await page.getByRole('button', { name: 'Empezar' }).click();
-    const vista = page.getByRole('dialog', { name: 'Torso A' });
-    await expect(vista).toContainText('Extra · Extra brazos');
-    await expect(vista.locator('.fila-sesion').last()).toContainText('Curl martillo');
-    await page.screenshot({ path: 'e2e/capturas/vista-sesion.png', animations: 'disabled' });
-    await vista.getByRole('button', { name: 'Cerrar' }).click();
-
     // Quitar el extra.
     await page.getByRole('button', { name: 'Quitar Extra brazos' }).click();
     await expect(page.locator('.chip-extra')).toHaveCount(0);

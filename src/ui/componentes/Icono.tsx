@@ -15,7 +15,11 @@ export type NombreIcono =
   | 'jugar'
   | 'copiar'
   | 'mover'
-  | 'cambiar';
+  | 'cambiar'
+  | 'menu'
+  | 'arriba'
+  | 'abajo'
+  | 'check';
 
 const TRAZOS: Record<NombreIcono, string> = {
   hoy: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
@@ -27,6 +31,10 @@ const TRAZOS: Record<NombreIcono, string> = {
   atras: 'M15 18l-6-6 6-6',
   adelante: 'M9 18l6-6-6-6',
   mas: 'M12 5v14M5 12h14',
+  menu: 'M5 12h.01M12 12h.01M19 12h.01',
+  arriba: 'M18 15l-6-6-6 6',
+  abajo: 'M6 9l6 6 6-6',
+  check: 'M5 12l5 5L20 7',
   cerrar: 'M6 6l12 12M18 6 6 18',
   jugar: 'M7 4.5v15l12.5-7.5z',
   copiar: 'M9 9h11v11H9zM5 15H4V4h11v1',

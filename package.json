@@ -1,6 +1,6 @@
 {
   "name": "mis-entrenos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "App de entrenamientos de Luisfe (PWA)",
   "scripts": {
     "dev": "vite --host",
